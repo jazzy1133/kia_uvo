@@ -68,9 +68,26 @@ def test_preset_options_override_defaults() -> None:
         }
     ).climate_preset_options("v1")
     assert preset.duration == 15
-    assert preset.set_temp == 22
+    # A stored 22 is floored to the 26°C Winter Start minimum.
+    assert preset.set_temp == 26
     assert preset.defrost is False
     assert preset.rear_left_seat == 6
+
+
+def test_preset_temperature_floor_fahrenheit() -> None:
+    """A stored 22 on a Fahrenheit vehicle floors to 79°F (≈26°C)."""
+    preset = _coordinator(
+        {"climate_preset_temperature": 22.0}, unit="F"
+    ).climate_preset_options("v1")
+    assert preset.set_temp == 79
+
+
+def test_preset_temperature_above_floor_untouched() -> None:
+    """A stored temperature above the floor is used as-is."""
+    preset = _coordinator(
+        {"climate_preset_temperature": 28.0}
+    ).climate_preset_options("v1")
+    assert preset.set_temp == 28
 
 
 async def test_first_token_deleted_is_transient_second_prompts_reauth() -> None:

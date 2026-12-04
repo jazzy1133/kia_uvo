@@ -69,6 +69,8 @@ from .const import (
     DEFAULT_CLIMATE_PRESET_STEERING_WHEEL,
     DEFAULT_CLIMATE_PRESET_TEMPERATURE_C,
     DEFAULT_CLIMATE_PRESET_TEMPERATURE_F,
+    MIN_CLIMATE_PRESET_TEMPERATURE_C,
+    MIN_CLIMATE_PRESET_TEMPERATURE_F,
     DEFAULT_ENABLE_GEOLOCATION_ENTITY,
     DEFAULT_FORCE_REFRESH_INTERVAL,
     DEFAULT_NO_FORCE_REFRESH_HOUR_FINISH,
@@ -597,6 +599,13 @@ class HyundaiKiaConnectDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any
             temperature = min(
                 DEFAULT_CLIMATE_PRESET_TEMPERATURE_F, temperature * 9 / 5 + 32
             )
+        # Winter Start heats: never start the car below 26°C (79°F).
+        temperature = max(
+            temperature,
+            MIN_CLIMATE_PRESET_TEMPERATURE_F
+            if is_fahrenheit
+            else MIN_CLIMATE_PRESET_TEMPERATURE_C,
+        )
 
         def _int(key: str, default: int) -> int:
             value = options.get(key)

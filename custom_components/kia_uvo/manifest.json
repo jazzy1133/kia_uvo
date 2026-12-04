@@ -13,5 +13,5 @@
   "requirements": [
     "hyundai_kia_connect_api[image] @ git+https://github.com/jazzy1133/hyundai_kia_connect_api@fix/token-and-climate-preset"
   ],
-  "version": "4.1.0"
+  "version": "4.2.1"
 }
