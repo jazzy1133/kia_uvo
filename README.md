@@ -117,7 +117,7 @@ After installation, go to **Settings** → **Devices & Services** → **Integrat
 
 The integration options include a climate preset (duration, temperature,
 defrost, heating, steering wheel and seat levels). It defaults to a winter
-start: 10 minutes, maximum heat (30 °C, or 82 °F on Fahrenheit vehicles),
+start: 10 minutes, 26 °C (or 79 °F on Fahrenheit vehicles),
 defrost on, steering wheel and front seats on high heat. The preset is used
 when the climate entity is turned on, when the `start_climate` service is
 called without values, and by the Winter Start button — no YAML script is

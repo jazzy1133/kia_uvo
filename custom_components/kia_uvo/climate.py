@@ -116,9 +116,8 @@ class HyundaiKiaCarClimateControlSwitch(HyundaiKiaConnectEntity, ClimateEntity):
         # when you want to start it -- we sent a start request carrying
         # airCtrl=0 and the car correctly did nothing.
         self.climate_config = ClimateRequestOptions(
-            set_temp=self.vehicle.air_temperature
-            if self.vehicle.air_temperature is not None
-            else _preset("set_temp", None),
+            # Preset first: the car's setpoint is where HVAC was last left.
+            set_temp=_preset("set_temp", self.vehicle.air_temperature),
             climate=True,
             heating=_preset(
                 "heating", self.get_internal_heat_int_for_climate_request()
